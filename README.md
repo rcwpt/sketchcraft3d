@@ -1,93 +1,148 @@
 # SketchCraft 3D
 
-A native Windows x64 desktop 3D modeling application written primarily in Rust, with a direct Win32 interface and a wgpu viewport (Direct3D 12, Vulkan fallback). It is built from the "Master Architecture Directive" as an early, working Phase 1–4 build with honest limits documented below. No browser, WebView, local web server or JavaScript UI framework is used.
+<p align="center">
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Local--First-brightgreen?style=for-the-badge&logo=shield&logoColor=white" alt="Local-First">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20x64-blue?style=for-the-badge&logo=windows11&logoColor=white" alt="Windows">
+  <img src="https://img.shields.io/badge/Stack-Rust%20%7C%20Win32%20%7C%20wgpu-DEA584?style=for-the-badge&logo=rust&logoColor=black" alt="Rust">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+  <a href="https://www.instagram.com/c.wijaya.t">
+    <img src="https://img.shields.io/badge/Instagram-@c.wijaya.t-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram">
+  </a>
+</p>
 
-## What works today
+**SketchCraft 3D** is a native Windows x64 desktop 3D modeling application written in Rust, with a direct Win32 interface and a `wgpu` viewport (Direct3D 12 with Vulkan fallback). No browser, WebView, local web server, or JavaScript UI framework is used. It is built as an early, working Phase 1–4 build with honest limits documented below.
 
-- **Native Win32 shell**: `CreateWindowExW` / `RegisterClassExW` message loop, native menu bar, keyboard accelerators, context menu, common file/folder dialogs, DPI awareness, resizable tool panels, dark/light theme, multiple document tabs, persistent settings, dark title bar where Windows supports it.
-- **GPU viewport**: wgpu on Direct3D 12. Perspective/orthographic cameras, orbit/pan/zoom, grid and axes, shaded materials, wireframe, hidden line, X-ray, shadows (shadow map with PCF), section plane clipping, CPU picking, frustum culling, offscreen high-resolution rendering, live swapchain rendering.
-- **Mesh geometry kernel**: polygon mesh with face/edge topology, validation report, connected components, weld/repair, flat normals, ear-clipping triangulation, box/cylinder/cone/sphere/torus/pyramid/rectangle primitives, push/pull extrusion, face inset, ray casting, transforms.
-- **SketchUp-style modeling**: Select, Eraser, Rectangle, Push/Pull, Move, Orbit, Pan; primitive creation; materials; tags; scenes; groups and component definitions/instances; undo/redo.
-- **Document**: versioned `.sc3d` JSON project files (groups, component definitions/instances, transforms, materials, tags, scenes, metadata).
-- **Interchange**: Wavefront OBJ read/write and ASCII STL write, implemented in Rust and covered by tests.
-- **Embedded Ruby subset + SketchUp-style API layer**: native tree-walk interpreter with sandboxing, Ruby console, script editor, sample scripts, and a compatibility report listing exactly what is and is not implemented.
-- **Extension manager**: `.rb` scripts and `.rbz` packages (built-in ZIP reader + deflate, safe path extraction, fingerprints, permission gate, authorise-before-run). Native DLLs are inventoried for inspection only and never loaded. WASM extensions are not loaded.
-- **Ghidra workbench**: native PE parser (headers, sections, imports, exports, dependencies, hash), safe analysis copy creation, Ghidra and Java detection, GUI launch, headless analysis/project commands, history, exported Markdown/JSON reports, script listing. Ghidra is optional and launched on demand; the core modeler works without it.
-- **Installer/uninstaller**: `SketchCraft3D_Setup_x64.exe` embeds the app, installs per-user, registers an uninstall entry, creates shortcuts and copies itself as `Uninstall.exe`.
+<p align="center">
+  <b>Created with ❤️ by <a href="https://github.com/rcwpt">rcwpt</a></b> • 
+  <b>Follow on Instagram: <a href="https://www.instagram.com/c.wijaya.t">@c.wijaya.t</a></b>
+</p>
 
-## Not implemented (stated honestly)
+---
 
-- **Official SketchUp C SDK bridge**: the SDK is proprietary and was not available in this environment. SKP read/write is disabled and reports that clearly. No SKP round-trip has been tested.
-- **OpenCascade B-Rep bridge**: detection and FFI boundary are documented, but no C++ bridge is linked. Robust B-Rep booleans, fillets and STEP are not available.
-- **Full Ruby runtime**: no external Ruby, gems, `require`, classes, hashes or string interpolation. The SketchUp compatibility layer covers a documented subset only; existing SketchUp extensions are not expected to run unmodified.
-- **Ghidra headless verification against a real Ghidra installation**: the plumbing, PE inspection and launch/error paths are tested, but Ghidra is not installed on the build machine, so an end-to-end headless analysis was not executed here.
-- **Native/WASM plugins, crash isolation, cryptographic signing**: not loaded/implemented; fingerprints are SHA-256 display values, not signatures.
-- **Boolean mesh operations and surface intersection**: absent rather than faked.
-- **MSVC build**: the workspace targets `x86_64-pc-windows-msvc` when built with Visual Studio Build Tools. The binaries in `dist/` were built with the installed Rust GNU toolchain + MinGW linker because MSVC Build Tools are not installed in this environment.
+## 🖼️ Screenshots
 
-## Build
+| Main Viewport (Dark) | Main Viewport (Light) |
+| :---: | :---: |
+| ![Main Dark](docs/screenshots/main_dark.png) | ![Main Light](docs/screenshots/main_light.png) |
 
-Requirements: Windows 10/11 x64, Rust stable (`cargo`, `rustc`), Windows SDK import libraries (or the MinGW toolchain). On a machine with Visual Studio Build Tools no extra steps are needed:
+| Ruby Console | Extension Manager | Ghidra Workbench |
+| :---: | :---: | :---: |
+| ![Ruby Console](docs/screenshots/ruby_console.png) | ![Extensions](docs/screenshots/extensions.png) | ![Workbench](docs/screenshots/workbench.png) |
+
+---
+
+## 🚀 Key Highlights & Features
+
+1. **Native Win32 Shell**
+   - `CreateWindowExW` / `RegisterClassExW` message loop, native menu bar, keyboard accelerators, context menu, common file/folder dialogs, DPI awareness, resizable tool panels, dark/light theme, multiple document tabs, persistent settings, and dark title bar where Windows supports it.
+2. **GPU Viewport (`wgpu` / D3D12 & Vulkan)**
+   - Perspective/orthographic cameras, orbit/pan/zoom, grid and axes, shaded materials, wireframe, hidden line, X-ray, shadows (shadow map with PCF), section plane clipping, CPU picking, frustum culling, offscreen high-resolution rendering, and live swapchain rendering.
+3. **Mesh Geometry Kernel & SketchUp-Style Modeling**
+   - Polygon mesh with face/edge topology, validation report, connected components, weld/repair, flat normals, ear-clipping triangulation, box/cylinder/cone/sphere/torus/pyramid/rectangle primitives, push/pull extrusion, face inset, ray casting, and transforms.
+   - Tools: Select, Eraser, Rectangle, Push/Pull, Move, Orbit, Pan; materials, tags, scenes, groups, component definitions/instances, and undo/redo.
+4. **Document & Interchange Formats**
+   - Versioned `.sc3d` JSON project files.
+   - Wavefront `.obj` read/write and ASCII `.stl` write, implemented in Rust and covered by tests.
+5. **Embedded Ruby Subset & Extension Manager**
+   - Native tree-walk interpreter with sandboxing, Ruby console, script editor, sample scripts (`extensions/scripted_pyramid.rb`), and a compatibility report.
+   - `.rb` scripts and `.rbz` packages (built-in ZIP reader + deflate, safe path extraction, SHA-256 fingerprints, permission gate). Native DLLs are inventoried for inspection only and never loaded.
+6. **Ghidra Workbench (Optional)**
+   - Native PE parser (headers, sections, imports, exports, dependencies, hash), safe analysis copy creation, Ghidra/Java detection, GUI launch, headless commands, history, and exported Markdown/JSON reports.
+7. **Per-User Installer / Uninstaller**
+   - `SketchCraft3D_Setup_x64.exe` embeds the app, installs per-user, registers an uninstall entry, creates shortcuts, and copies itself as `Uninstall.exe`.
+
+---
+
+## ⚠️ Current Limitations (Stated Honestly)
+
+- **Official SketchUp C SDK bridge:** proprietary SDK not bundled; SKP read/write is disabled.
+- **OpenCascade B-Rep bridge:** detection and FFI boundary documented, no C++ bridge linked (no B-Rep booleans/fillets/STEP).
+- **Full Ruby runtime:** embedded subset only (no external Ruby, gems, `require`, classes, hashes, or string interpolation).
+- **Ghidra headless end-to-end:** plumbing and PE inspection are tested, but Ghidra was not installed on the build machine.
+- **Native/WASM plugins, crash isolation, cryptographic signing:** not loaded/implemented.
+- **Boolean mesh operations & surface intersection:** absent rather than faked.
+- **MSVC build:** workspace targets `x86_64-pc-windows-msvc` when Visual Studio Build Tools are installed; local release binaries were built with Rust GNU + MinGW.
+
+---
+
+## 🛠️ Local Development & Build Instructions
+
+Requirements: Windows 10/11 x64, Rust stable (`cargo`, `rustc`), Windows SDK import libraries (or MinGW toolchain).
 
 ```powershell
+git clone https://github.com/rcwpt/sketchcraft3d.git
+cd sketchcraft3d
+
+# Build application and installer
 cargo build --release -p ca-app
-cargo build --release -p ca-setup   # expects dist\SketchCraft3D.exe, run after copying it there
-```
+cargo build --release -p ca-setup   # expects dist\CraftAnything3D.exe
 
-Convenience script (also handles this machine's `C:\rsbuild\mingw64\bin` linker tools):
-
-```powershell
+# Or use the convenience script
 pwsh -File build.ps1
 ```
 
-Outputs:
-
-- `dist\SketchCraft3D.exe` - native application
-- `dist\SketchCraft3D_Setup_x64.exe` - installer/uninstaller
-
-There is no web build step and no dev/start server. Run the executable directly. When offline, pass `--offline` to Cargo if the crate cache is already populated.
-
-## Run and test
+### Run & Self-Test
 
 ```powershell
-.\dist\SketchCraft3D.exe            # normal interactive app
-.\dist\SketchCraft3D.exe --selftest out.txt   # automated end-to-end self-test
-.\dist\SketchCraft3D.exe --screenshot out.png --width 1440 --height 900 --panel main
+.\dist\CraftAnything3D.exe                                    # normal interactive app
+.\dist\CraftAnything3D.exe --selftest out.txt                 # automated end-to-end self-test
+.\dist\CraftAnything3D.exe --screenshot out.png --width 1440 --height 900 --panel main
 ```
 
-Screenshots accept `--panel main|workbench|ruby|extensions`, `--theme dark|light`. The app stores settings, projects helpers, analysis copies, reports, extensions and scripts under `%APPDATA%\SketchCraft3D` (override with `SC3D_DATA_DIR`).
+Screenshots accept `--panel main|workbench|ruby|extensions` and `--theme dark|light`. Settings and helper files are stored under `%APPDATA%\SketchCraft3D` (override with `SC3D_DATA_DIR`).
 
-## Repository layout
+---
+
+## ⌨️ Keyboard & Mouse Shortcuts
+
+| Context | Shortcuts |
+| :--- | :--- |
+| **File** | `Ctrl+N`, `Ctrl+O`, `Ctrl+S`, `Ctrl+Shift+S`, `Ctrl+W` |
+| **Edit** | `Ctrl+Z`, `Ctrl+Y`, `Delete` |
+| **Tools** | `Space` (Select), `E` (Eraser), `R` (Rectangle), `P` (Push/Pull), `M` (Move), `O` (Orbit), `H` (Pan) |
+| **View** | `F` (Zoom extents), `Alt+W` (Wireframe), `Alt+H` (Hidden line), `Alt+X` (X-ray), `Alt+S` (Shadows) |
+| **Panels** | `Alt+R` (Ruby console), `Alt+D` (Developer workbench), `[` / `]` (Section plane) |
+| **Mouse** | Left: active tool · Middle drag: orbit · `Shift`+Middle drag: pan · Wheel: zoom · Right click: context menu · Double-click: fit view |
+
+---
+
+## 📂 Repository Layout
 
 ```text
-app/
-  Cargo.toml, Cargo.lock, build.ps1
-  crates/
-    app          native Win32 shell, panels, tools, orchestration, self-test
-    win32        Win32/GDI wrappers
-    renderer     wgpu renderer (D3D12/Vulkan)
-    viewport     camera and screenshots helpers
-    geometry     math, mesh, topology, primitives, ops
-    document     document model and project persistence
-    formats      OBJ/STL interchange
-    ghidra_bridge  PE inspection, Ghidra/Java detection, headless/GUI launch
-    extensions   RB/RBZ manager, ZIP reader, permissions
-    ruby_runtime embedded Ruby-subset interpreter
-    ruby_api     SketchUp-style API layer and compatibility report
-    sketchup_sdk SDK detection and FFI boundary
-    cad_bridge   OpenCascade detection and FFI boundary
-    setup        installer/uninstaller
-  native/        reserved for C/C++ FFI bridges (see docs/ARCHITECTURE.md)
-  docs/          architecture, compatibility, test evidence, screenshots
-  dist/          built executables
-  packaging/     packaging notes and scripts
-  resources/, plugins/, extensions/, tools/ghidra/, tests/, benchmarks/
+Cargo.toml, Cargo.lock, build.ps1
+crates/
+  app            native Win32 shell, panels, tools, orchestration, self-test
+  win32          Win32/GDI wrappers
+  renderer       wgpu renderer (D3D12/Vulkan)
+  viewport       camera and screenshot helpers
+  geometry       math, mesh, topology, primitives, ops
+  document       document model and project persistence (.sc3d)
+  formats        OBJ/STL interchange
+  ghidra_bridge  PE inspection, Ghidra/Java detection, headless/GUI launch
+  extensions     RB/RBZ manager, ZIP reader, permissions
+  ruby_runtime   embedded Ruby-subset interpreter
+  ruby_api       SketchUp-style API layer and compatibility report
+  sketchup_sdk   SDK detection and FFI boundary
+  cad_bridge     OpenCascade detection and FFI boundary
+  setup          installer/uninstaller
+native/          reserved for C/C++ FFI bridges (see docs/ARCHITECTURE.md)
+docs/            architecture, compatibility, test evidence, screenshots
+packaging/       packaging notes and scripts
+extensions/      sample Ruby extensions
 ```
 
-## Keyboard and mouse
+---
 
-File: Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Shift+S, Ctrl+W. Edit: Ctrl+Z, Ctrl+Y, Delete. Tools: Space (Select), E (Eraser), R (Rectangle), P (Push/Pull), M (Move), O (Orbit), H (Pan). View: F (Zoom extents), Alt+W (Wireframe), Alt+H (Hidden line), Alt+X (X-ray), Alt+S (Shadows). Alt+R (Ruby console), Alt+D (Developer workbench). `[` and `]` move the section plane. Mouse: left uses the active tool, middle drag orbits, Shift+middle drag pans, wheel zooms, right click opens the context menu, double-click fits the view.
+## 👤 Author & Credits
 
-## Licence and third-party SDKs
+- **Developer**: [rcwpt](https://github.com/rcwpt)
+- **Instagram**: [@c.wijaya.t](https://www.instagram.com/c.wijaya.t)
+- **Watermark**: *Created with love by rcwpt*
 
-The application code in this workspace is provided as the project source. Ghidra, Java, OpenCascade and the SketchUp SDK are not redistributed here; install them yourself under their own licences.
+Feel free to connect or send a DM on Instagram if you find this project helpful!
+
+---
+
+## ⚖️ Disclaimer
+
+The application source code in this repository is provided under the MIT license. Ghidra, Java, OpenCascade, and the SketchUp SDK are **not** redistributed here; install them yourself under their respective licenses.
