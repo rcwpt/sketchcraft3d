@@ -1,0 +1,24 @@
+CraftAnything 3D self test
+time: 2026-12-31 04:48:01
+gpu: Intel(R) UHD Graphics via Dx12 (Bgra8Unorm)
+[PASS] Swapchain render (D3D12 surface) - frame 11.01 ms
+[PASS] Wireframe pipeline - rendered and reverted
+[PASS] Hidden-line pipeline - rendered and reverted
+[PASS] X-ray pipeline - rendered and reverted
+[PASS] Shadows toggle - rendered and reverted
+[PASS] Section plane clipping - rendered and reverted
+[PASS] Rectangle tool creates a face object - objects 21 -> 22
+[PASS] Push/Pull extrudes the picked face into a watertight solid - faces 6, watertight true, volume 2.707
+[PASS] Move tool translates the selection - translation delta 1.402
+[PASS] Undo / redo restores object state - objects 22
+[PASS] Project save/load round-trip - objects 22
+[PASS] OBJ export/import and ASCII STL export - exported 87574 chars, imported 22 object(s), STL 1804 facets
+[PASS] Ruby subset script builds a watertight group - objects 22 -> 23
+[PASS] Unsupported SketchUp API reports a clear error - RubyError: Model#active_view is not implemented (see the compatibility report)
+[PASS] Extension manager runs an authorised .rb script - scripted_pyramid ran, objects now 24
+[PASS] Multiple document tabs open and close - tabs 1 -> 2 -> 1
+[PASS] Compatibility report states limits honestly - 68 lines
+[PASS] Native PE inspection reads this executable - D:\USERDATA\Documents\Craft Anything\master-architecture-directive\app\dist\CraftAnything3D.exe
+[PASS] Java runtime detection - 17.0.20 "JAVA_HOME"
+[PASS] Ghidra installation detection - found=false message=Ghidra was not found. Install it yourself (or point to an existing installation) in the wo
+RESULT: 20 passed, 0 failed, 20 total

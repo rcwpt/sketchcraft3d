@@ -1,0 +1,9 @@
+[package]
+name = "ca-viewport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ca-geometry = { path = "../geometry" }
+serde.workspace = true

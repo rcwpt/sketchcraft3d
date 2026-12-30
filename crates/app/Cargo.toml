@@ -1,0 +1,30 @@
+[package]
+name = "ca-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "SketchCraft3D"
+path = "src/main.rs"
+
+[dependencies]
+ca-geometry = { path = "../geometry" }
+ca-viewport = { path = "../viewport" }
+ca-document = { path = "../document" }
+ca-formats = { path = "../formats" }
+ca-renderer = { path = "../renderer" }
+ca-win32 = { path = "../win32" }
+ca-ghidra-bridge = { path = "../ghidra_bridge" }
+ca-extensions = { path = "../extensions" }
+ca-ruby-runtime = { path = "../ruby_runtime" }
+ca-ruby-api = { path = "../ruby_api" }
+ca-sketchup-sdk = { path = "../sketchup_sdk" }
+ca-cad-bridge = { path = "../cad_bridge" }
+windows-sys.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+png.workspace = true
+chrono.workspace = true
+sha2.workspace = true
+hex.workspace = true

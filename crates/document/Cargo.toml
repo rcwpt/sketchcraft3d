@@ -1,0 +1,11 @@
+[package]
+name = "ca-document"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ca-geometry = { path = "../geometry" }
+ca-viewport = { path = "../viewport" }
+serde.workspace = true
+serde_json.workspace = true

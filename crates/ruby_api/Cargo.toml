@@ -1,0 +1,13 @@
+[package]
+name = "ca-ruby-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ca-ruby-runtime = { path = "../ruby_runtime" }
+ca-document = { path = "../document" }
+ca-geometry = { path = "../geometry" }
+ca-viewport = { path = "../viewport" }
+serde.workspace = true
+

@@ -1,0 +1,21 @@
+Installer / uninstaller test (dist\CraftAnything3D_Setup_x64.exe, 2026-12-31)
+
+install rc 0
+CraftAnything 3D 0.1.0 (install)
+installed application to ...\_install_test\CraftAnything3D.exe
+desktop shortcut: PowerShell could not create the shortcut (exit Some(1)): Unable to save shortcut "C:\Users\...\Desktop\CraftAnything 3D.lnk".
+start menu shortcut: PowerShell could not create the shortcut ... Unable to save shortcut
+uninstall shortcut: PowerShell could not create the shortcut ... Unable to save shortcut
+uninstall registry entry could not be written
+RESULT: installed
+files: ['CraftAnything3D.exe', 'README.txt', 'Uninstall.exe']
+
+installed app selftest rc 0
+gpu: Intel(R) UHD Graphics via Dx12 (Bgra8Unorm)
+RESULT: 20 passed, 0 failed, 20 total
+
+uninstall rc 0
+RESULT: uninstalled
+install dir exists after uninstall: False
+
+Note: shortcut and registry writes were denied by the build-session sandbox (writes outside the workspace and HKCU registry writes). They are implemented but must be re-verified by running the installer normally.

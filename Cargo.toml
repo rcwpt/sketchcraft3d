@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/geometry",
+    "crates/viewport",
+    "crates/document",
+    "crates/formats",
+    "crates/renderer",
+    "crates/win32",
+    "crates/ghidra_bridge",
+    "crates/extensions",
+    "crates/ruby_runtime",
+    "crates/ruby_api",
+    "crates/sketchup_sdk",
+    "crates/cad_bridge",
+    "crates/app",
+    "crates/setup",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["SketchCraft 3D"]
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytemuck = { version = "1", features = ["derive"] }
+wgpu = "30.0.2"
+pollster = "1.0.3"
+raw-window-handle = "0.6.2"
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_SystemInformation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Storage_FileSystem",
+] }
+sha2 = "0.10"
+hex = "0.4"
+png = "0.18"
+flate2 = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+debug = 0

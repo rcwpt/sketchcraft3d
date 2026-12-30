@@ -1,0 +1,44 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+
+# Compiled binaries, installers, and distribution artifacts
+/dist/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.msi
+*.zip
+*.7z
+Payload.zip
+
+# Runtime logs, databases, and temporary files
+*.log
+*.tmp
+*.bak
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+
+# Secrets and local environment configuration
+.env
+.env.*
+*.key
+*.pem
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local scratch / safe-delete trash
+_trash/

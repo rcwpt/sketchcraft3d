@@ -1,0 +1,12 @@
+[package]
+name = "ca-setup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "SketchCraft3D_Setup_x64"
+path = "src/main.rs"
+
+[dependencies]
+windows-sys.workspace = true

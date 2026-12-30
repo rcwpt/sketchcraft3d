@@ -1,0 +1,13 @@
+[package]
+name = "ca-renderer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ca-geometry = { path = "../geometry" }
+ca-viewport = { path = "../viewport" }
+wgpu.workspace = true
+pollster.workspace = true
+raw-window-handle.workspace = true
+bytemuck.workspace = true
